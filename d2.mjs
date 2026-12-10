@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer-core'
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--hide-scrollbars']})
+const d = await b.newPage()
+await d.setViewport({width:1440,height:900})
+await d.goto('https://elroby26.github.io/portfolio/',{waitUntil:'domcontentloaded',timeout:60000})
+await d.bringToFront()
+await d.evaluate(()=>{document.documentElement.style.scrollBehavior='auto'})
+await new Promise(r=>setTimeout(r,7000))
+await d.evaluate(()=>{const el=document.getElementById('work'); window.scrollTo(0, el.offsetTop + el.offsetHeight*0.36)})
+await new Promise(r=>setTimeout(r,2600))
+await d.screenshot({path:'/downloads/shots/g-d1440-work.png'})
+console.log('done')
+await b.close()
