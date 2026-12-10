@@ -21,7 +21,11 @@ function Reveal({ children, delay = 0, className = '' }) {
       { threshold: 0.12 }
     )
     io.observe(el)
-    return () => io.disconnect()
+    const fallback = setTimeout(() => setSeen(true), 1200)
+    return () => {
+      io.disconnect()
+      clearTimeout(fallback)
+    }
   }, [])
   return (
     <div ref={ref} className={`reveal ${seen ? 'in' : ''} ${className}`} style={{ transitionDelay: `${delay}ms` }}>

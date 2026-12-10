@@ -1,0 +1,15 @@
+import puppeteer from 'puppeteer-core'
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--hide-scrollbars']})
+const url = 'https://elroby26.github.io/portfolio/'
+const m = await b.newPage(); await m.setViewport({width:390,height:844, isMobile:true, hasTouch:true, deviceScaleFactor:2})
+await m.goto(url, {waitUntil:'domcontentloaded', timeout:60000})
+await new Promise(r=>setTimeout(r,9000))
+await m.screenshot({path:'/downloads/shots/live2-mobile-ar.png'})
+const d = await b.newPage(); await d.setViewport({width:1600,height:1000})
+await d.goto(url, {waitUntil:'domcontentloaded', timeout:60000})
+await new Promise(r=>setTimeout(r,6000))
+await d.evaluate(()=>document.querySelector('.lang')?.click())
+await new Promise(r=>setTimeout(r,7000))
+await d.screenshot({path:'/downloads/shots/live2-ar.png'})
+console.log('done')
+await b.close()
