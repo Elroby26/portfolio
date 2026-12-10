@@ -167,7 +167,7 @@ main { position: relative; z-index: 10; }
 }
 .sec-hero { min-height: 100svh; justify-content: flex-end; padding-bottom: 5vh; }
 .sec-stack { min-height: 118svh; justify-content: space-between; padding-top: 17vh; padding-bottom: 7vh; }
-.sec-work { min-height: 132svh; justify-content: space-between; padding-top: 16vh; padding-bottom: 7vh; }
+.sec-work { min-height: 142svh; justify-content: space-between; padding-top: 16vh; padding-bottom: 9vh; }
 .sec-now { min-height: 104svh; justify-content: space-between; padding-top: 17vh; padding-bottom: 9vh; }
 .sec-contact { min-height: 92svh; justify-content: flex-end; padding-bottom: 8vh; }
 
@@ -287,7 +287,7 @@ html[lang='ar'] .title { letter-spacing: 0; line-height: 1.1; }
 .layer-items li::before { content: '·'; margin-inline-end: 7px; color: var(--amber); }
 
 /* ---------- work ---------- */
-.work-stage { flex: 1; min-height: 34vh; }
+.work-stage { flex: 1; min-height: 40vh; }
 .work-bottom {
   display: grid;
   grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
@@ -409,6 +409,7 @@ html[lang='ar'] .title { letter-spacing: 0; line-height: 1.1; }
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .rail { display: none; }
+  .sec-stack { padding-top: 14vh; }
   .top { padding: 16px var(--pad); }
   .top-meta { display: none; }
   .hero-bottom { grid-template-columns: 1fr; gap: 26px; align-items: start; }
@@ -426,7 +427,7 @@ html[lang='ar'] .title { letter-spacing: 0; line-height: 1.1; }
   .layers { grid-template-columns: 1fr 1fr; }
   .title { font-size: clamp(26px, 9vw, 40px); }
   .email { font-size: 19px; }
-  .work-stage { min-height: 26vh; }
+  .work-stage { min-height: 34vh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -491,3 +492,24 @@ html[lang='ar'] .obj-name { font-family: var(--ar); font-size: 12px; }
   color: rgba(239, 233, 223, 0.35);
 }
 .obj-label[data-on='1'] .obj-st { color: var(--amber); }
+
+
+/* ---------- small screens: 3D above, text on solid ink ---------- */
+@media (max-width: 900px) {
+  .slab-label,
+  .obj-label {
+    display: none !important;
+  }
+  .layers {
+    position: relative;
+    padding-top: 26px;
+    background: linear-gradient(to bottom, rgba(7, 8, 11, 0) 0, #07080b 30px);
+  }
+  .work-bottom {
+    position: relative;
+    padding-top: 26px;
+    background: linear-gradient(to bottom, rgba(7, 8, 11, 0) 0, #07080b 30px);
+  }
+  .sec-work .scrim { height: 70%; }
+  .sec-stack .scrim { height: 70%; }
+}

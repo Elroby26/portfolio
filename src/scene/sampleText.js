@@ -1,4 +1,14 @@
-export function sampleGlyphPoints({ text, family, weight = 700, width = 1700, height = 420, step = 2, worldWidth = 11 }) {
+export function sampleGlyphPoints({
+  text,
+  family,
+  weight = 700,
+  width = 1700,
+  height = 420,
+  step = 2,
+  worldWidth = 11,
+  lineGap = 1.12
+}) {
+  const lines = Array.isArray(text) ? text : [text]
   const canvas = document.createElement('canvas')
   canvas.width = width
   canvas.height = height
@@ -8,19 +18,26 @@ export function sampleGlyphPoints({ text, family, weight = 700, width = 1700, he
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
 
+  const widest = () => Math.max(...lines.map((l) => ctx.measureText(l).width))
+
   let size = Math.min(height * 0.8, 300)
   for (let i = 0; i < 60; i++) {
     ctx.font = `${weight} ${size}px ${family}`
-    if (ctx.measureText(text).width <= width * 0.9) break
+    if (widest() <= width * 0.9) break
     size *= 0.94
   }
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 60; i++) {
     ctx.font = `${weight} ${size}px ${family}`
-    if (ctx.measureText(text).width >= width * 0.66 || size >= height * 0.86) break
+    const blockH = lines.length * size * lineGap
+    if ((widest() >= width * 0.66 && blockH <= height * 0.92) || size >= height * 0.86) break
     size *= 1.05
   }
   ctx.font = `${weight} ${size}px ${family}`
-  ctx.fillText(text, width / 2, height / 2)
+
+  const blockH = (lines.length - 1) * size * lineGap
+  lines.forEach((line, i) => {
+    ctx.fillText(line, width / 2, height / 2 - blockH / 2 + i * size * lineGap)
+  })
 
   const data = ctx.getImageData(0, 0, width, height).data
   const pts = []

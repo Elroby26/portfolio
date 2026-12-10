@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { useMemo, useRef, useState } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import { scrollState, smoothstep } from './scrollState.js'
 
@@ -90,7 +90,7 @@ function Slab({ index, hovered, onHover }) {
         <lineBasicMaterial color="#f0a03c" transparent opacity={hovered ? 0.9 : 0.34} />
       </lineSegments>
 
-      <Html position={[-4.05, 0.12, 1.55]} center={false} zIndexRange={[8, 0]} style={{ pointerEvents: 'none' }}>
+      <Html position={[0, 0.14, 1.98]} center zIndexRange={[8, 0]} style={{ pointerEvents: 'none' }}>
         <div className="slab-label" data-on={hovered ? '1' : '0'}>
           {LABELS[index]}
         </div>
@@ -101,12 +101,16 @@ function Slab({ index, hovered, onHover }) {
 
 export default function StackSlabs({ onHoverLayer }) {
   const group = useRef()
+  const { size } = useThree()
   const [hovered, setHovered] = useState(-1)
 
   useFrame((state) => {
     const f = scrollState.f
     const near = smoothstep(0.45, 0.95, f) * (1 - smoothstep(1.35, 1.9, f))
     if (group.current) {
+      const aspect = size.width / Math.max(1, size.height)
+      const targetScale = Math.min(1, Math.max(0.5, aspect / 1.35))
+      group.current.scale.setScalar(group.current.scale.x + (targetScale - group.current.scale.x) * 0.08)
       group.current.rotation.y = -0.6 + Math.sin(state.clock.elapsedTime * 0.12) * 0.035 + scrollState.mx * 0.05
       group.current.rotation.x = 0.05 + scrollState.my * 0.02
       group.current.position.y = -10 - (1 - near) * 0.5

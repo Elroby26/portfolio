@@ -70,24 +70,26 @@ export default function NameParticles() {
   const scaleRef = useRef(1)
   const { size, gl } = useThree()
 
+  const narrow = size.width / Math.max(1, size.height) < 1.05
+
   const { geometry, material } = useMemo(() => {
     const en = sampleGlyphPoints({
-      text: 'AHMED ELROBY',
+      text: narrow ? ['AHMED', 'ELROBY'] : 'AHMED ELROBY',
       family: '"Space Grotesk", sans-serif',
       weight: 700,
-      width: 1800,
-      height: 400,
+      width: narrow ? 1100 : 1800,
+      height: narrow ? 760 : 400,
       step: 2,
-      worldWidth: 11.4
+      worldWidth: narrow ? 9.4 : 11.4
     })
     const ar = sampleGlyphPoints({
-      text: 'أحمد الروبي',
+      text: narrow ? ['أحمد', 'الروبي'] : 'أحمد الروبي',
       family: '"IBM Plex Sans Arabic", sans-serif',
       weight: 700,
-      width: 1800,
-      height: 460,
+      width: narrow ? 1100 : 1800,
+      height: narrow ? 820 : 460,
       step: 2,
-      worldWidth: 10.6
+      worldWidth: narrow ? 8.8 : 10.6
     })
 
     const n = COUNT
@@ -149,7 +151,7 @@ export default function NameParticles() {
     })
 
     return { geometry: geo, material: mat }
-  }, [])
+  }, [narrow])
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime

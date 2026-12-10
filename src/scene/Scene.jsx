@@ -27,12 +27,13 @@ function CameraRig() {
     const a = KEYS[i]
     const b = KEYS[i + 1]
 
-    const narrow = size.width / Math.max(1, size.height) < 1.05 ? 1.3 : 1
+    const isNarrow = size.width / Math.max(1, size.height) < 1.05
+    const narrow = isNarrow ? 1.3 : 1
     const px = (a.pos[0] + (b.pos[0] - a.pos[0]) * t) * (narrow > 1 ? 1.2 : 1)
     const py = a.pos[1] + (b.pos[1] - a.pos[1]) * t
     const pz = (a.pos[2] + (b.pos[2] - a.pos[2]) * t) * narrow
     const lx = a.look[0] + (b.look[0] - a.look[0]) * t
-    const ly = a.look[1] + (b.look[1] - a.look[1]) * t
+    const ly = a.look[1] + (b.look[1] - a.look[1]) * t - (isNarrow ? 1.75 : 0)
     const lz = a.look[2] + (b.look[2] - a.look[2]) * t
 
     const k = Math.min(1, delta * 3.2)
