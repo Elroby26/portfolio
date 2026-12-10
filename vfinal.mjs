@@ -1,0 +1,25 @@
+import puppeteer from 'puppeteer-core'
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--hide-scrollbars']})
+const url='https://elroby26.github.io/portfolio/'
+const p = await b.newPage()
+await p.setViewport({width:1440,height:900})
+await p.goto(url,{waitUntil:'domcontentloaded',timeout:60000})
+await p.bringToFront()
+await new Promise(r=>setTimeout(r,7000))
+await p.screenshot({path:'/downloads/shots/z-hero.png'})
+const targetY = await p.evaluate(()=>{const el=document.getElementById('work'); return el.offsetTop + el.offsetHeight*0.45})
+let y=0
+while (y < targetY) { await p.mouse.wheel({deltaY: 900}); y+=900; await new Promise(r=>setTimeout(r,40)) }
+await new Promise(r=>setTimeout(r,2500))
+const info = await p.evaluate(()=>({y:Math.round(window.scrollY)}))
+console.log('scrollY', info.y, 'target', Math.round(targetY))
+await p.screenshot({path:'/downloads/shots/z-work.png'})
+const m = await b.newPage()
+await m.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true})
+await m.goto(url,{waitUntil:'domcontentloaded',timeout:60000})
+await m.bringToFront()
+await new Promise(r=>setTimeout(r,7000))
+await m.screenshot({path:'/downloads/shots/z-m390-hero.png'})
+const fps = await m.evaluate(()=>new Promise(res=>{let n=0;const t0=performance.now();function f(){n++;if(performance.now()-t0<3000)requestAnimationFrame(f);else res(Math.round(n/((performance.now()-t0)/1000)))}requestAnimationFrame(f)}))
+console.log('fps_mobile', fps)
+await b.close()

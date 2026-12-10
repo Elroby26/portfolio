@@ -53,8 +53,8 @@ const vertexShader = /* glsl */ `
     float push = smoothstep(2.6, 0.0, md);
     p += normalize(toMouse + 0.0001) * push * push * (1.4 + aRand * 1.2);
 
-    float introT = ease(clamp((uIntro - aRand * 0.4) / 0.6, 0.0, 1.0));
-    p.z -= (1.0 - introT) * (14.0 + aRand * 22.0);
+    float introT = ease(clamp((uIntro - aRand * 0.18) / 0.82, 0.0, 1.0));
+    p.z -= (1.0 - introT) * (4.5 + aRand * 9.0);
 
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
@@ -62,7 +62,8 @@ const vertexShader = /* glsl */ `
     float size = uSize * (0.55 + aRand * 1.5) * uPixelRatio;
     gl_PointSize = size * (11.0 / max(0.001, -mv.z));
 
-    vAlpha = (0.34 + aRand * 0.66) * introT;
+    float flight = max(max(w1 * (1.0 - w1), w2 * (1.0 - w2)), w3 * (1.0 - w3)) * 4.0;
+    vAlpha = (0.34 + aRand * 0.66) * introT * (1.0 - 0.62 * flight);
     vMix = aRand;
     vY = p.y - (aStack.y * w1);
   }
@@ -237,7 +238,7 @@ export default function NameParticles() {
     const stageTarget = Math.min(3, Math.max(0, scrollState.f))
     material.uniforms.uStage.value += (stageTarget - material.uniforms.uStage.value) * Math.min(1, d * 2.6)
 
-    introRef.current += d * 0.55
+    introRef.current += d * 1.9
     material.uniforms.uIntro.value = Math.min(1, introRef.current)
 
     const aspect = size.width / Math.max(1, size.height)
