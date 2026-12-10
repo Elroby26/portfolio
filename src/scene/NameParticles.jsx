@@ -67,6 +67,7 @@ const fragmentShader = /* glsl */ `
 export default function NameParticles() {
   const points = useRef()
   const group = useRef()
+  const scaleRef = useRef(1)
   const { size, gl } = useThree()
 
   const { geometry, material } = useMemo(() => {
@@ -150,18 +151,24 @@ export default function NameParticles() {
     return { geometry: geo, material: mat }
   }, [])
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     const t = state.clock.elapsedTime
     material.uniforms.uTime.value = t
     material.uniforms.uPixelRatio.value = Math.min(gl.getPixelRatio(), 2)
 
     const target = scrollState.lang === 'ar' ? 1 : 0
-    material.uniforms.uT.value += (target - material.uniforms.uT.value) * 0.055
+    material.uniforms.uT.value += (target - material.uniforms.uT.value) * Math.min(1, delta * 3.2)
 
     const disp = smoothstep(0.03, 0.5, scrollState.f)
     material.uniforms.uDisperse.value += (disp - material.uniforms.uDisperse.value) * 0.08
 
+    const aspect = size.width / Math.max(1, size.height)
+    const camZ = 11.2 * (aspect < 1.05 ? 1.3 : 1)
+    const visibleW = 2 * camZ * Math.tan((45 * Math.PI) / 360) * aspect
+    const targetScale = Math.min(1, (visibleW * 0.9) / 11.4)
+    scaleRef.current += (targetScale - scaleRef.current) * Math.min(1, delta * 6)
     if (group.current) {
+      group.current.scale.setScalar(scaleRef.current)
       group.current.rotation.y += (scrollState.mx * 0.16 - group.current.rotation.y) * 0.04
       group.current.rotation.x += (-scrollState.my * 0.1 - group.current.rotation.x) * 0.04
       group.current.position.z = -scrollState.f * 0.8
