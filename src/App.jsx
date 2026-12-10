@@ -101,14 +101,7 @@ export default function App() {
       setPct(Math.floor(n))
       if (n >= 100) {
         clearInterval(id)
-        let waited = 0
-        const wait = setInterval(() => {
-          waited += 60
-          if (scrollState.introDone || waited > 4000) {
-            clearInterval(wait)
-            setDone(true)
-          }
-        }, 60)
+        setTimeout(() => setDone(true), 1500)
       }
     }, 55)
     return () => clearInterval(id)
