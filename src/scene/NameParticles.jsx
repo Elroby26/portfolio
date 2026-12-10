@@ -239,6 +239,7 @@ export default function NameParticles() {
     material.uniforms.uStage.value += (stageTarget - material.uniforms.uStage.value) * Math.min(1, d * 2.6)
 
     introRef.current += d * 1.9
+    if (introRef.current >= 1 && !scrollState.introDone) scrollState.introDone = true
     material.uniforms.uIntro.value = Math.min(1, introRef.current)
 
     const aspect = size.width / Math.max(1, size.height)
