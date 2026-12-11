@@ -551,3 +551,8 @@ html[lang='ar'] .hero-name-static { font-family: var(--ar); letter-spacing: 0; }
   .preloader { display: none !important; }
   .grain { animation: none; }
 }
+
+.app.no3d .work-stage { min-height: 0; flex: 0 0 auto; }
+.app.no3d .sec-work { min-height: 0; padding-top: 15vh; }
+.app.no3d .sec-stack { min-height: 0; padding-top: 15vh; }
+.app.no3d .sec-hero { min-height: 96svh; }
