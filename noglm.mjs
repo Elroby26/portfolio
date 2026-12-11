@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core'
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--user-data-dir=/tmp/cnm','--disable-dev-shm-usage','--disable-3d-apis','--disable-webgl','--disable-webgl2','--hide-scrollbars']})
+const p = await b.newPage()
+await p.setViewport({width:390,height:844})
+await p.goto('https://elroby26.github.io/portfolio/?v=e168458',{waitUntil:'domcontentloaded',timeout:60000})
+await new Promise(r=>setTimeout(r,3500))
+await p.screenshot({path:'/downloads/shots/N-m390-hero.png'})
+await p.evaluate(()=>{const el=document.getElementById('work'); document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0, el.offsetTop+40)})
+await new Promise(r=>setTimeout(r,1500))
+await p.screenshot({path:'/downloads/shots/N-m390-work.png'})
+console.log('ok')
+await b.close()

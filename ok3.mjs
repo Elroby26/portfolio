@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer-core'
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--user-data-dir=/tmp/co3','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--hide-scrollbars']})
+const p = await b.newPage()
+await p.setViewport({width:1440,height:900})
+await p.goto('https://elroby26.github.io/portfolio/?v=e168458',{waitUntil:'domcontentloaded',timeout:60000})
+await new Promise(r=>setTimeout(r,5000))
+const y = await p.evaluate(()=>{const el=document.getElementById('work'); return el.offsetTop+60})
+await p.evaluate((y)=>{document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,y)}, y)
+await new Promise(r=>setTimeout(r,5000))
+const st = await p.evaluate(()=>({sy:Math.round(window.scrollY), visible:[...document.querySelectorAll('.reveal')].filter(e=>getComputedStyle(e).opacity==='1').length}))
+await p.screenshot({path:'/downloads/shots/O2-work.png'})
+console.log(JSON.stringify(st), 'target', Math.round(y))
+await b.close()

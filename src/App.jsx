@@ -207,9 +207,18 @@ export default function App() {
         <div className="mark">
           AE<span>.</span>
         </div>
-        <div className="top-meta">
-          {t.name} — {t.kicker}
-        </div>
+        <nav className="nav" aria-label="Sections">
+          {t.nav.map((label, i) => (
+            <button
+              key={label}
+              className={`nav-link ${section === i ? 'on' : ''}`}
+              onClick={() => goTo(SECTION_IDS[i])}
+              aria-current={section === i ? 'true' : undefined}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
         <div className="top-right">
           <button className="lang" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')} aria-label="Switch language">
             {t.langLabel}
@@ -217,14 +226,6 @@ export default function App() {
         </div>
       </header>
 
-      <nav className="rail" aria-label="Sections">
-        {t.nav.map((label, i) => (
-          <button key={label} className={section === i ? 'on' : ''} onClick={() => goTo(SECTION_IDS[i])}>
-            <em>{label}</em>
-            <i />
-          </button>
-        ))}
-      </nav>
 
       <main>
         <section className="sec sec-hero" id="hero">

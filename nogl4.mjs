@@ -1,0 +1,18 @@
+import puppeteer from 'puppeteer-core'
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--user-data-dir=/tmp/cn4','--disable-dev-shm-usage','--disable-3d-apis','--disable-webgl','--disable-webgl2','--hide-scrollbars']})
+const p = await b.newPage()
+await p.setViewport({width:1440,height:900})
+await p.goto('https://elroby26.github.io/portfolio/?v=e168458',{waitUntil:'domcontentloaded',timeout:60000})
+await new Promise(r=>setTimeout(r,3000))
+await p.evaluate(()=>{const el=document.getElementById('work'); window.scrollTo(0, el.offsetTop+40)})
+await new Promise(r=>setTimeout(r,800))
+await p.screenshot({path:'/downloads/shots/N-work.png'})
+// arabic
+await p.evaluate(()=>{const x=[...document.querySelectorAll('button')].find(y=>/عربي|EN/.test(y.innerText)); if(x)x.click()})
+await new Promise(r=>setTimeout(r,1200))
+await p.evaluate(()=>window.scrollTo(0,0))
+await new Promise(r=>setTimeout(r,600))
+await p.screenshot({path:'/downloads/shots/N-hero-ar.png'})
+const info = await p.evaluate(()=>({h1:document.querySelector('h1')?.innerText, dir:document.documentElement.dir, cls:document.querySelector('h1')?.className}))
+console.log(JSON.stringify(info))
+await b.close()
