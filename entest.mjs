@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core'
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--user-data-dir=/tmp/cent','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--hide-scrollbars']})
+const p = await b.newPage()
+await p.setViewport({width:390,height:844})
+await p.goto('http://localhost:4173/portfolio/',{waitUntil:'domcontentloaded'})
+await new Promise(r=>setTimeout(r,12000))
+await p.screenshot({path:'/downloads/shots/FIX-m-en.png'})
+await p.setViewport({width:1440,height:900})
+await new Promise(r=>setTimeout(r,6000))
+await p.screenshot({path:'/downloads/shots/FIX-d-en.png'})
+console.log('ok')
+await b.close()

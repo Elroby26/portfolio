@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core'
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--user-data-dir=/tmp/car','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--hide-scrollbars']})
+const p = await b.newPage()
+await p.setViewport({width:1440,height:900})
+await p.evaluateOnNewDocument(()=>{try{localStorage.setItem('ae-lang','ar')}catch(e){}})
+await p.goto('https://elroby26.github.io/portfolio/?v=b13cc32',{waitUntil:'domcontentloaded',timeout:60000})
+await new Promise(r=>setTimeout(r,11000))
+await p.screenshot({path:'/downloads/shots/NV-d-ar-direct.png'})
+console.log(await p.evaluate(()=>document.documentElement.dir))
+await b.close()

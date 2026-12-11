@@ -1,0 +1,30 @@
+import puppeteer from 'puppeteer-core'
+const URL='https://elroby26.github.io/portfolio/?v=b13cc32'
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--user-data-dir=/tmp/cnl','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--hide-scrollbars']})
+const p = await b.newPage()
+await p.setViewport({width:1440,height:900})
+const errs=[]; p.on('pageerror',e=>errs.push(String(e).slice(0,90)))
+await p.goto(URL,{waitUntil:'domcontentloaded',timeout:60000})
+await new Promise(r=>setTimeout(r,8000))
+await p.screenshot({path:'/downloads/shots/NV-d-en.png'})
+// click WORK
+await p.evaluate(()=>{const t=[...document.querySelectorAll('.nav-link')].find(x=>/WORK/i.test(x.innerText)); t.click()})
+await new Promise(r=>setTimeout(r,3500))
+const pos = await p.evaluate(()=>({y:Math.round(window.scrollY), workTop:document.getElementById('work').offsetTop, active:[...document.querySelectorAll('.nav-link')].find(e=>e.classList.contains('on'))?.innerText}))
+await p.screenshot({path:'/downloads/shots/NV-d-en-work.png'})
+console.log('after WORK click', JSON.stringify(pos))
+// arabic
+await p.evaluate(()=>{const x=[...document.querySelectorAll('button')].find(y=>/عربي|EN/.test(y.innerText)); if(x)x.click()})
+await new Promise(r=>setTimeout(r,1500))
+await p.evaluate(()=>{const t=[...document.querySelectorAll('.nav-link')].find(x=>/البداية/.test(x.innerText)); t.click()})
+await new Promise(r=>setTimeout(r,6000))
+await p.screenshot({path:'/downloads/shots/NV-d-ar.png'})
+// mobile
+await p.setViewport({width:390,height:844})
+await new Promise(r=>setTimeout(r,2500))
+await p.screenshot({path:'/downloads/shots/NV-m-ar.png'})
+await p.evaluate(()=>{const x=[...document.querySelectorAll('button')].find(y=>/عربي|EN/.test(y.innerText)); if(x)x.click()})
+await new Promise(r=>setTimeout(r,6000))
+await p.screenshot({path:'/downloads/shots/NV-m-en.png'})
+console.log('errs', errs.length)
+await b.close()

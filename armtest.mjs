@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core'
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--user-data-dir=/tmp/carm2','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--hide-scrollbars']})
+const p = await b.newPage()
+await p.setViewport({width:390,height:844})
+await p.evaluateOnNewDocument(()=>{try{localStorage.setItem('ae-lang','ar')}catch(e){}})
+await p.goto('http://localhost:4173/portfolio/',{waitUntil:'domcontentloaded'})
+await new Promise(r=>setTimeout(r,14000))
+await p.screenshot({path:'/downloads/shots/FIX-m-ar.png'})
+const fs = await p.evaluate(()=>{const el=document.querySelector('.nav'); return {nav:!!el, dir:document.documentElement.dir}})
+console.log(JSON.stringify(fs))
+await b.close()

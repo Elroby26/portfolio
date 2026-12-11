@@ -32,6 +32,13 @@ export function sampleGlyphPoints({
     if ((widest() >= width * 0.66 && blockH <= height * 0.92) || size >= height * 0.86) break
     size *= 1.05
   }
+  // final clamp: the size loops above can overshoot for multi-line layouts,
+  // which drew glyphs outside the sampling canvas and produced clipped slices
+  ctx.font = `${weight} ${size}px ${family}`
+  const widestFinal = widest()
+  if (widestFinal > width * 0.9) size *= (width * 0.9) / widestFinal
+  const maxByHeight = (height * 0.9) / lines.length / lineGap
+  if (size > maxByHeight) size = maxByHeight
   ctx.font = `${weight} ${size}px ${family}`
 
   const blockH = (lines.length - 1) * size * lineGap
