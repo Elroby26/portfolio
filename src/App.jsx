@@ -1,9 +1,37 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Component, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Scene from './scene/Scene.jsx'
 import { content } from './content.js'
 import { scrollState } from './scene/scrollState.js'
 
 const SECTION_IDS = ['hero', 'stack', 'work', 'now', 'contact']
+
+function canUseWebGL() {
+  try {
+    const c = document.createElement('canvas')
+    return !!(
+      window.WebGLRenderingContext &&
+      (c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl'))
+    )
+  } catch (e) {
+    return false
+  }
+}
+
+class SceneBoundary extends Component {
+  constructor(props) {
+    super(props)
+    this.state = { failed: false }
+  }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  componentDidCatch() {
+    if (this.props.onFail) this.props.onFail()
+  }
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
@@ -57,6 +85,12 @@ export default function App() {
     }
   })
   const [fontsReady, setFontsReady] = useState(false)
+  const [mode, setMode] = useState(() => {
+    const reduced = typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+    return reduced || !canUseWebGL() ? 'static' : '3d'
+  })
   const [pct, setPct] = useState(0)
   const [done, setDone] = useState(false)
   const [section, setSection] = useState(0)
@@ -162,9 +196,11 @@ export default function App() {
   const onSelect = useCallback((id) => setActiveProject(id), [])
 
   return (
-    <div className="app">
-      {fontsReady && (
-        <Scene projects={projects} active={activeProject} onSelect={onSelect} onHoverLayer={setHoverLayer} />
+    <div className={`app ${mode === 'static' ? 'no3d' : ''}`}>
+      {mode === '3d' && fontsReady && (
+        <SceneBoundary onFail={() => setMode('static')}>
+          <Scene projects={projects} active={activeProject} onSelect={onSelect} onHoverLayer={setHoverLayer} />
+        </SceneBoundary>
       )}
 
       <header className="top">
@@ -198,7 +234,7 @@ export default function App() {
           </div>
           <div className="hero-bottom">
             <Reveal>
-              <h1 className="sr-only">{t.name}</h1>
+              <h1 className={mode === 'static' ? 'hero-name-static' : 'sr-only'}>{t.name}</h1>
               <p className="hero-role">{t.hero.role}</p>
               <p className="hero-line">{t.hero.line}</p>
             </Reveal>

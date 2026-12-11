@@ -55,7 +55,7 @@ export const content = {
           stack: ['Atlassian Forge', 'JavaScript', 'Jira REST'],
           note: 'Submitted to Atlassian Codegeist 2026.',
           links: [
-            { label: 'Devpost entry', href: 'https://codegeist2026.devpost.com/submissions/1342957-trailmark' },
+            { label: 'Devpost entry', href: 'https://devpost.com/software/trailmark-d1xtws' },
             { label: 'Source', href: 'https://github.com/Elroby26/trailmark-demo' }
           ]
         },
@@ -165,7 +165,7 @@ export const content = {
           stack: ['Atlassian Forge', 'JavaScript', 'Jira REST'],
           note: 'مشاركة في Atlassian Codegeist 2026.',
           links: [
-            { label: 'صفحة المشروع', href: 'https://codegeist2026.devpost.com/submissions/1342957-trailmark' },
+            { label: 'صفحة المشروع', href: 'https://devpost.com/software/trailmark-d1xtws' },
             { label: 'الكود', href: 'https://github.com/Elroby26/trailmark-demo' }
           ]
         },
